@@ -22,7 +22,7 @@ brew install libpq
 
 # Install Cask
 echo "📦 Installing Applications"
-brew install --cask font-fira-code-nerd-font font-d2coding-nerd-font orbstack google-chrome notion obsidian slack raycast wezterm chatgpt claude postman visual-studio-code cursor another-redis-desktop-manager beekeeper-studio
+brew install --cask font-fira-code-nerd-font font-d2coding-nerd-font orbstack google-chrome notion obsidian slack raycast wezterm chatgpt claude opencode-desktop postman visual-studio-code cursor another-redis-desktop-manager beekeeper-studio
 
 # Set hushlogin
 touch ~/.hushlogin
@@ -50,6 +50,10 @@ cp ~/Development/mac_init_setup/tmux/tmux.conf ~/.tmux.conf
 # nvim
 mkdir -p ~/.config/nvim
 cp ~/Development/mac_init_setup/nvim/init.lua ~/.config/nvim/init.lua
+
+# OpenCode
+mkdir -p ~/.config/opencode
+cp -R ~/Development/mac_init_setup/opencode/. ~/.config/opencode
 
 # lazygit (macOS 기본 설정 경로)
 mkdir -p ~/Library/Application\ Support/lazygit
@@ -144,6 +148,9 @@ alias claude-auto="claude --permission-mode auto"
 alias claude-safe="claude"
 alias claude-danger="claude --dangerously-skip-permissions"
 alias claude-bypass="claude --permission-mode bypassPermissions"
+
+# OpenCode
+export OPENCODE_DISABLE_EXTERNAL_SKILLS=1
 
 # PostgreSQL
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"

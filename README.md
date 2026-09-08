@@ -1,6 +1,6 @@
 # mac_init_setup
 
-새 맥(Apple Silicon)을 초기 세팅하는 스크립트. Homebrew · 개발 도구 · 앱 · 셸 설정(`.zshrc`, starship, wezterm, tmux)을 한 번에 설치·구성한다.
+새 맥(Apple Silicon)을 초기 세팅하는 스크립트. Homebrew · 개발 도구 · 앱 · 셸 설정(`.zshrc`, starship, wezterm, tmux, OpenCode)을 한 번에 설치·구성한다.
 
 ## 요구 사항
 
@@ -50,15 +50,16 @@ bash run_init_setting.sh
 - 개발: `orbstack`, `visual-studio-code`, `cursor`, `postman`, `beekeeper-studio`, `another-redis-desktop-manager`
 - 터미널: `wezterm`
 - 생산성: `notion`, `obsidian`, `slack`, `raycast`, `google-chrome`
-- AI: `chatgpt`, `claude`
+- AI: `chatgpt`, `claude`, `opencode-desktop`
 - Claude Code CLI — 공식 설치 스크립트로 `~/.local/bin`에 설치
 
 ### 셸 · 앱 설정
-- `.zshrc` 생성 (Homebrew / pyenv / fnm / yarn / eza alias / zoxide / starship / fzf / zsh 자동완성(`compinit`) / git 커스텀 함수 / Claude Code · PostgreSQL PATH)
+- `.zshrc` 생성 (Homebrew / pyenv / fnm / yarn / eza alias / zoxide / starship / fzf / zsh 자동완성(`compinit`) / git 커스텀 함수 / Claude Code · OpenCode · PostgreSQL PATH)
 - git 전역 alias (`co`, `br`, `st`) 등록 — `git co <TAB>` 브랜치 자동완성용
 - starship 설정 → `~/.config/starship/`
 - wezterm 설정 → `~/.wezterm.lua`
 - tmux 설정 → `~/.tmux.conf`
+- OpenCode 설정 → `~/.config/opencode/`
 - lazygit 설정 → `~/Library/Application Support/lazygit/config.yml`
 - macOS Dock 자동 숨김 속도 조정, `~/.hushlogin`
 
@@ -80,5 +81,6 @@ bash run_init_setting.sh
 ├── wezterm/              # wezterm 터미널 설정
 ├── tmux/                 # tmux 설정
 ├── nvim/                 # neovim 설정
+├── opencode/             # OpenCode 설정
 └── lazygit/              # lazygit 설정
 ```

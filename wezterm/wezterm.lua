@@ -4,10 +4,19 @@ local config = term.config_builder()
 
 config.automatically_reload_config = true
 
+config.default_prog = {
+  "/opt/homebrew/bin/tmux",
+  "new-session",
+  "-A",
+  "-s",
+  "main",
+}
+
 -- Tab / Window
 config.enable_tab_bar = false
 config.window_close_confirmation = "NeverPrompt"
 config.window_decorations = "RESIZE"
+config.native_macos_fullscreen_mode = true
 
 -- 가독성 우선
 config.window_background_opacity = 1.0
@@ -27,7 +36,7 @@ config.font = term.font_with_fallback({
   "Apple SD Gothic Neo", -- 최후 fallback (희귀 글리프)
 })
 
-config.font_size = 14
+config.font_size = 15.5
 config.line_height = 1.2
 config.cell_width = 1.0
 
@@ -54,6 +63,11 @@ config.send_composed_key_when_left_alt_is_pressed = false
 config.send_composed_key_when_right_alt_is_pressed = false
 
 config.keys = {
+  {
+    key = "f",
+    mods = "CMD|CTRL",
+    action = term.action.ToggleFullScreen,
+  },
   {
     key = "]",
     mods = "CTRL",
