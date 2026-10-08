@@ -47,7 +47,7 @@ bash run_init_setting.sh
 
 ### 애플리케이션 (Homebrew Cask)
 - 폰트: `font-fira-code-nerd-font`
-- 개발: `orbstack`, `visual-studio-code`, `cursor`, `postman`, `beekeeper-studio`, `another-redis-desktop-manager`
+- 개발: `orbstack`, `visual-studio-code`, `cursor`, `postman`, `beekeeper-studio`, `another-redis-desktop-manager`, `zed`
 - 터미널: `wezterm`
 - 생산성: `notion`, `obsidian`, `slack`, `raycast`, `google-chrome`
 - AI: `chatgpt`, `claude`, `opencode-desktop`
