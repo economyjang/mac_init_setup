@@ -47,6 +47,10 @@ cp ~/Development/mac_init_setup/wezterm/wezterm.lua ~/.wezterm.lua
 # tmux
 cp ~/Development/mac_init_setup/tmux/tmux.conf ~/.tmux.conf
 
+# tpm + 플러그인 (tmux 서버 없이도 install_plugins가 tmux.conf의 @plugin 목록을 설치)
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+~/.tmux/plugins/tpm/bin/install_plugins
+
 # nvim
 mkdir -p ~/.config/nvim
 cp ~/Development/mac_init_setup/nvim/init.lua ~/.config/nvim/init.lua

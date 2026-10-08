@@ -58,7 +58,7 @@ bash run_init_setting.sh
 - git 전역 alias (`co`, `br`, `st`) 등록 — `git co <TAB>` 브랜치 자동완성용
 - starship 설정 → `~/.config/starship/`
 - wezterm 설정 → `~/.wezterm.lua`
-- tmux 설정 → `~/.tmux.conf`
+- tmux 설정 → `~/.tmux.conf` (tpm·resurrect·continuum 플러그인 자동 설치)
 - OpenCode 설정 → `~/.config/opencode/`
 - lazygit 설정 → `~/Library/Application Support/lazygit/config.yml`
 - macOS Dock 자동 숨김 속도 조정, `~/.hushlogin`
