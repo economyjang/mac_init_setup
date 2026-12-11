@@ -14,24 +14,25 @@ brew install fnm pyenv
 
 # Install Utilities
 echo "📦 Installing Utilities"
-brew install bat fzf eza ripgrep tree zoxide zsh-autosuggestions zsh-syntax-highlighting starship neovim git pyenv-virtualenv tmux lazygit
+brew install bat fzf eza ripgrep tree zoxide zsh-autosuggestions zsh-syntax-highlighting starship neovim git pyenv-virtualenv tmux lazygit uv awscli poppler terminal-notifier
+brew install oven-sh/bun/bun
 
-# Install Database Client (PostgreSQL client tools: psql 등)
-echo "📦 Installing Database Client"
-brew install libpq
+# Install PostgreSQL (서버 + psql 등 클라이언트)
+echo "📦 Installing PostgreSQL"
+brew install postgresql@16
 
 # Install Cask
 echo "📦 Installing Applications"
-brew install --cask font-fira-code-nerd-font font-d2coding-nerd-font orbstack google-chrome notion obsidian slack raycast wezterm chatgpt claude opencode-desktop postman visual-studio-code cursor another-redis-desktop-manager beekeeper-studio zed
+brew install --cask font-d2coding-nerd-font orbstack google-chrome notion obsidian slack raycast wezterm chatgpt claude postman visual-studio-code another-redis-desktop-manager beekeeper-studio zed session-manager-plugin
 
 # Set hushlogin
 touch ~/.hushlogin
 
-# Set Fnm and yarn before .zsh setting
+# Set Fnm, yarn and pnpm before .zsh setting
 eval "$(fnm env --use-on-cd)"
 fnm install --lts
 fnm default lts-latest
-npm install --global yarn
+npm install --global yarn pnpm
 
 # Install Claude Code (공식 설치 스크립트, ~/.local/bin에 설치됨)
 echo "📦 Installing Claude Code"
@@ -51,13 +52,9 @@ cp ~/Development/mac_init_setup/tmux/tmux.conf ~/.tmux.conf
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ~/.tmux/plugins/tpm/bin/install_plugins
 
-# nvim
+# nvim (LazyVim, 플러그인은 nvim 첫 실행 시 자동 설치)
 mkdir -p ~/.config/nvim
-cp ~/Development/mac_init_setup/nvim/init.lua ~/.config/nvim/init.lua
-
-# OpenCode
-mkdir -p ~/.config/opencode
-cp -R ~/Development/mac_init_setup/opencode/. ~/.config/opencode
+cp -R ~/Development/mac_init_setup/nvim/. ~/.config/nvim
 
 # lazygit (macOS 기본 설정 경로)
 mkdir -p ~/Library/Application\ Support/lazygit
@@ -153,11 +150,8 @@ alias claude-safe="claude"
 alias claude-danger="claude --dangerously-skip-permissions"
 alias claude-bypass="claude --permission-mode bypassPermissions"
 
-# OpenCode
-export OPENCODE_DISABLE_EXTERNAL_SKILLS=1
-
 # PostgreSQL
-export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 EOF
 )
 
