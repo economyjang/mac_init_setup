@@ -6,6 +6,7 @@
 
 - macOS (Apple Silicon, `/opt/homebrew` 기준)
 - 인터넷 연결
+- GitHub SSH 키와 `~/.ssh/config`의 `github-personal` 별칭 (이 저장소와 Claude Code 설정 저장소를 받는 데 필요)
 - 관리자 권한 (일부 `sudo` 단계)
 
 ## 사용법
@@ -58,6 +59,7 @@ bash run_init_setting.sh
 - 생산성: `notion`, `obsidian`, `slack`, `raycast`, `google-chrome`
 - AI: `chatgpt`, `claude`
 - Claude Code CLI — 공식 설치 스크립트로 `~/.local/bin`에 설치
+- Claude Code 플러그인 — `claude-hud`, `pstack`, `spodia-nestjs`
 
 ### 셸 · 앱 설정
 - `.zshrc` 생성 (Homebrew / pyenv / fnm / yarn / eza alias / zoxide / starship / fzf / zsh 자동완성(`compinit`) / git 커스텀 함수 / Claude Code · PostgreSQL PATH)
@@ -66,6 +68,7 @@ bash run_init_setting.sh
 - wezterm 설정 → `~/.wezterm.lua`
 - tmux 설정 → `~/.tmux.conf` (tpm·resurrect·continuum 플러그인 자동 설치)
 - nvim 설정(LazyVim) → `~/.config/nvim/`
+- Claude Code 설정 → `~/.claude/` (비공개 저장소 `economyjang/claude_config`, 이미 `~/.claude`가 있으면 건너뜀)
 - lazygit 설정 → `~/Library/Application Support/lazygit/config.yml`
 - macOS Dock 자동 숨김 속도 조정, `~/.hushlogin`
 
@@ -74,6 +77,7 @@ bash run_init_setting.sh
 스크립트로 자동화되지 않는 GUI/계정 단계:
 
 - **Raycast** — 첫 실행 후 접근성 권한 허용, 핫키를 `⌘+Space`로 쓰려면 *시스템 설정 > 키보드 > 단축키 > Spotlight*에서 Spotlight 단축키를 먼저 해제
+- **알림 권한** — terminal-notifier의 첫 알림이 뜰 때 허용 (Claude Code 알림용)
 - **App Store 앱** — RunCatNeo, LINE (Homebrew에 없어 직접 설치)
 - **앱 로그인** — Chrome, Notion, Obsidian, Slack, ChatGPT, Claude, LINE 등
 - **SSH 키** — GitHub 등에 공개키 등록 (계정별로 `~/.ssh/config`의 Host 별칭 사용)

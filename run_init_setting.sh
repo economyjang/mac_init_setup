@@ -34,9 +34,28 @@ fnm install --lts
 fnm default lts-latest
 npm install --global yarn pnpm
 
+# Claude Code 설정 (비공개 저장소). ~/.claude가 생기기 전에 받아야 하므로 설치보다 먼저 실행
+echo "📦 Cloning Claude Code config"
+[ -e ~/.claude ] || git clone git@github-personal:economyjang/claude_config.git ~/.claude
+
 # Install Claude Code (공식 설치 스크립트, ~/.local/bin에 설치됨)
 echo "📦 Installing Claude Code"
 curl -fsSL https://claude.ai/install.sh | bash
+
+# Claude Code 플러그인
+for repo in jarrodwatts/claude-hud cursor/plugins Spodia-Inc/nestjs-conventions; do
+  ~/.local/bin/claude plugin marketplace add "$repo"
+done
+for plugin in claude-hud@claude-hud pstack@cursor-plugins spodia-nestjs@nestjs-conventions; do
+  ~/.local/bin/claude plugin install "$plugin"
+done
+# 플러그인 설치가 settings.json을 다시 쓰므로 저장소 내용으로 되돌린다
+git -C ~/.claude checkout -- settings.json
+
+# Claude Code 알림용 terminal-notifier (Homebrew 경로에서는 macOS가 알림 권한을 거부해 ~/Applications에 복사)
+mkdir -p ~/Applications
+ditto "$(brew --prefix terminal-notifier)/terminal-notifier.app" ~/Applications/terminal-notifier.app
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f ~/Applications/terminal-notifier.app
 
 # Starship
 mkdir -p ~/.config/starship
